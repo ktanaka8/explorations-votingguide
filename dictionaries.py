@@ -10,6 +10,19 @@ def senators_states(filename):
         senators_states[state] = senator
     return senators_states
 
+def registration_links(filename):
+    file1 = open(filename)
+    list1 = file1.readlines()
+    file1.close()
+    registration_links = {}
+    for item in list1:
+        result = item.split(",")
+        state = result[0]
+        link = result[1].strip()
+        registration_links[state] = link
+    return registration_links
+
+
 def house_state_district(filename):
     file1 = open(filename)
     list1 = file1.readlines()
