@@ -1,4 +1,5 @@
 import graphics
+import state_level
 
 WIDTH = 1440
 HEIGHT = 800
@@ -7,9 +8,9 @@ def main():
     win = graphics.GraphWin("Online Voter Guide",WIDTH,HEIGHT)
     win.setCoords(0,0, WIDTH, HEIGHT)
     win.setBackground(graphics.color_rgb(254, 250, 224))
-    bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "StartingWin.png")
+    bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/StartingWin.png")
     bgImage.draw(win)
-    Startbutton = graphics.Image(graphics.Point(720, 133), "startButton.png")
+    Startbutton = graphics.Image(graphics.Point(720, 133), "images/startButton.png")
     Startbutton.draw(win)
     
     while True:
@@ -19,9 +20,9 @@ def main():
         clickStart = button_x and button_y
         
         if clickStart:
-            bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "next.png")
+            bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/next.png")
             bgImage.draw(win)
-            ask_statebutton = graphics.Image(graphics.Point(720, 133), "find_statebutton.png")
+            ask_statebutton = graphics.Image(graphics.Point(720, 133), "images/find_statebutton.png")
             ask_statebutton.draw(win)
             
             while True:
@@ -31,7 +32,16 @@ def main():
                 clickStart = button_x and button_y
         
                 if clickStart:
-                    print("This works!")
-    
+                    bgImage = graphics.Image(graphics.Point(WIDTH/2, HEIGHT/2), "images/get_state.png")
+                    bgImage.draw(win)
+                    input_box = graphics.Entry(graphics.Point(522, 460), 20)
+                    input_box.setText("") 
+                    input_box.draw(win)
+                    state1 = input_box.getText()
+                    win.getMouse()
+                    state = state1.capitalize()
+                    state_level.state_checker(state)
+                    
+                        
 if __name__ == "__main__":
     main()

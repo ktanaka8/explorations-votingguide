@@ -1,12 +1,12 @@
 import dictionaries
 
 # create dictionaries of all the following CSVs
-senators_states_list = dictionaries.senators_states("senators_states.csv")
-house_district_list = dictionaries.house_state_district("hr_statedistrict.csv")
-zip_district_list = dictionaries.zip_district("zip_district.csv")
-state_abbr_list = dictionaries.state_abbr("state_abbr.csv")
-governors_states_list = dictionaries.governor_state("governor_state.csv")
-registration_links_list = dictionaries.registration_links("registration_links.csv")
+senators_states_list = dictionaries.senators_states("csv/senators_states.csv")
+house_district_list = dictionaries.house_state_district("csv/hr_statedistrict.csv")
+zip_district_list = dictionaries.zip_district("csv/zip_district.csv")
+state_abbr_list = dictionaries.state_abbr("csv/state_abbr.csv")
+governors_states_list = dictionaries.governor_state("csv/governor_state.csv")
+registration_links_list = dictionaries.registration_links("csv/registration_links.csv")
 
 #fixed choices that can be made by the user
 choices = "(A) Governor\n(B) Senator\n(C) Voter registration info\n(D) District info\n(E) Look up a different state\n(F) Exit"
@@ -48,15 +48,3 @@ def get_state(state, answer):
 def get_district(zipcode):
     print(f"You are located in {zip_district_list.get(zipcode)}")
     
-
-def main():
-    state1 = input("What state are you from? ")
-    state = state1.capitalize()
-    state_checker(state)
-    print(choices)
-    user = input("Find my... ")
-    answer = user.upper()
-    get_state(state, answer)
-    
-if __name__ == "__main__":
-    main()
