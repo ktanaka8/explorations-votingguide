@@ -1,4 +1,5 @@
 import dictionaries
+import graphics
 
 # create dictionaries of all the following CSVs
 senators_states_list = dictionaries.senators_states("csv/senators_states.csv")
@@ -9,13 +10,7 @@ governors_states_list = dictionaries.governor_state("csv/governor_state.csv")
 registration_links_list = dictionaries.registration_links("csv/registration_links.csv")
 
 #fixed choices that can be made by the user
-choices = "(A) Governor\n(B) Senator\n(C) Voter registration info\n(D) District info\n(E) Look up a different state\n(F) Exit"
-
-def state_checker(state):
-    #list of all the states
-    states = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
-    if state not in states:
-        state = input("Sorry, we couldn't find your state! Try typing it in again: ")
+choices = "(A) Governor\n(B) Senator\n(C) Voter registration info\n(D) District info\n(E) Look up a different state\n(F) Exit"     
         
 def get_state(state, answer):
     while answer != ("F"):
