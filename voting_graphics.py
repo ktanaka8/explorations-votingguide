@@ -32,7 +32,7 @@ def choices():
     input_box.draw(win)
     win.getMouse()
     answer_choice = input_box.getText()
-    print(answer_choice)
+    
     
 
 def main():
