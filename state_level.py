@@ -8,22 +8,38 @@ zip_district_list = dictionaries.zip_district("csv/zip_district.csv")
 state_abbr_list = dictionaries.state_abbr("csv/state_abbr.csv")
 governors_states_list = dictionaries.governor_state("csv/governor_state.csv")
 registration_links_list = dictionaries.registration_links("csv/registration_links.csv")
-
-#fixed choices that can be made by the user
-choices = "(A) Governor\n(B) Senator\n(C) Voter registration info\n(D) District info\n(E) Look up a different state\n(F) Exit"     
         
-def get_state(state, answer):
+def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
+    answer = answer1.upper()
     while answer != ("F"):
         if answer == "A":
-            #print who the governor is for user-given state
-            print(f"Your state governor is {governors_states_list.get(state)}.")
+            #Display the image that says "Your governor is..."
+            bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/governor.png")
+            bgImage.draw(win)
+            #Call the text of governor's name from CSV dictionary
+            governor = graphics.Text(graphics.Point(1112.2, 511.9,), f"{governors_states_list.get(state)}")
+            governor.setSize(32)
+            governor.setFace("helvetica")
+            governor.draw(win)
+            update(60)
         elif answer == "B":
-            #print the senators for user-given state
-            print(f"Your state senators are {senators_states_list.get(state)}.")
+            bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/senators.png")
+            bgImage.draw(win)
+            senator = graphics.Text(graphics.Point(1112.2, 460.9), f"{senators_states_list.get(state)}")
+            senator.setSize(32)
+            senator.setFace("helvetica")
+            senator.draw(win)
+            update(60)
         elif answer == "C":
             #print website to find voter registration info
+            bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/voter_registration.png")
+            bgImage.draw(win)
             state_link = state.upper()
-            print(f"Click this link to find out more about your state's voter registration information: {registration_links_list.get(state_link)}.")
+            link = graphics.Text(graphics.Point(1112.2, 510.8), f"{registration_links_list.get(state_link)}")
+            link.setSize(32)
+            link.setFace("helvetica")
+            link.draw(win)
+            update(60)
         elif answer == "D":
             #ask for user's zipcode
             zipcode = input("What is your zip code? ")
@@ -34,11 +50,6 @@ def get_state(state, answer):
             state = state1.capitalize()
             #check the state entered is a valid answer
             state_checker(state)
-        print()
-        print(choices)
-        user = input("Find my... ")
-        answer = user.upper()
-
    
 def get_district(zipcode):
     print(f"You are located in {zip_district_list.get(zipcode)}")

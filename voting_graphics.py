@@ -3,7 +3,7 @@ import state_level
 
 WIDTH = 1440
 HEIGHT = 800
-win = graphics.GraphWin("Online Voter Guide",WIDTH,HEIGHT)
+win = graphics.GraphWin("Online Voter Guide",WIDTH, HEIGHT, autoflush=False)
 
 def state_checker(state):
     #list of all the states
@@ -24,22 +24,23 @@ def state_checker(state):
             user.undraw()
             choices()
         
-def choices():
+def choices(state):
     bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/choices_page.png")
     bgImage.draw(win)
     input_box = graphics.Entry(graphics.Point(1118.8, 340), 20)
     input_box.setText("") 
     input_box.draw(win)
     win.getMouse()
-    answer_choice = input_box.getText()
-    
-    
+    answer1 = input_box.getText()
+    input_box.undraw()
+    bgImage.undraw()
+    state_level.get_state(state, answer1, WIDTH, HEIGHT, win)
 
 def main():
     win.setCoords(0,0, WIDTH, HEIGHT)
     win.setBackground(graphics.color_rgb(254, 250, 224))
-    bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/StartingWin.png")
-    bgImage.draw(win)
+    StartingWin = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/StartingWin.png")
+    StartingWin.draw(win)
     Startbutton = graphics.Image(graphics.Point(720, 133), "images/startButton.png")
     Startbutton.draw(win)
     
@@ -50,10 +51,13 @@ def main():
         clickStart = button_x and button_y
         
         if clickStart:
-            bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/next.png")
-            bgImage.draw(win)
+            StatePage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/next.png")
+            StatePage.draw(win)
             ask_statebutton = graphics.Image(graphics.Point(720, 133), "images/find_statebutton.png")
             ask_statebutton.draw(win)
+            StartingWin.undraw()
+            Startbutton.undraw()
+            
             
             while True:
                 click_point = win.getMouse()
@@ -64,6 +68,7 @@ def main():
                 if clickStart:
                     bgImage = graphics.Image(graphics.Point(WIDTH/2, HEIGHT/2), "images/get_state.png")
                     bgImage.draw(win)
+                    StatePage.undraw()       
                     input_box = graphics.Entry(graphics.Point(522, 460), 20)
                     input_box.setText("") 
                     input_box.draw(win)
@@ -72,7 +77,7 @@ def main():
                     state = state1.capitalize()
                     state_checker(state)
                     input_box.undraw()
-                    choices()
+                    choices(state)
                         
 if __name__ == "__main__":
     main()
