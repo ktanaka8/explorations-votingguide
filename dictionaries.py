@@ -32,7 +32,7 @@ def house_state_district(filename):
         result = item.split(",")
         name = result[0]
         statedist = result[3].strip()
-        hr_statedist[name] = statedist
+        hr_statedist[statedist] = name
     return hr_statedist
 
 def zip_district(filename):

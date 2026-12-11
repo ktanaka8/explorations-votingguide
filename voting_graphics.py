@@ -3,19 +3,7 @@ import state_level
 
 WIDTH = 1440
 HEIGHT = 800
-win = graphics.GraphWin("Online Voter Guide",WIDTH, HEIGHT, autoflush=False)
-        
-def choices(state):
-    bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/choices_page.png")
-    bgImage.draw(win)
-    input_box = graphics.Entry(graphics.Point(1118.8, 340), 20)
-    input_box.setText("") 
-    input_box.draw(win)
-    win.getMouse()
-    answer1 = input_box.getText()
-    input_box.undraw()
-    bgImage.undraw()
-    state_level.get_state(state, answer1, WIDTH, HEIGHT, win)
+win = graphics.GraphWin("Online Voter Guide", WIDTH, HEIGHT, autoflush=False)
 
 def main():
     win.setCoords(0,0, WIDTH, HEIGHT)
@@ -56,9 +44,9 @@ def main():
                     win.getMouse()
                     state1 = input_box.getText()
                     state = state1.capitalize()
-                    state_level.state_checker(state, win)
+                    state_level.state_checker(state, WIDTH, HEIGHT, win)
                     input_box.undraw()
-                    choices(state)
+                    state_level.choices(state, WIDTH, HEIGHT, win)
                         
 if __name__ == "__main__":
     main()

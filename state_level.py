@@ -1,6 +1,5 @@
 import dictionaries
 import graphics
-import webbrowser
 import voting_graphics
 
 # create dictionaries of all the following CSVs
@@ -11,7 +10,7 @@ state_abbr_list = dictionaries.state_abbr("csv/state_abbr.csv")
 governors_states_list = dictionaries.governor_state("csv/governor_state.csv")
 registration_links_list = dictionaries.registration_links("csv/registration_links.csv")
 
-def state_checker(state, win):
+def state_checker(state, WIDTH, HEIGHT, win):
     #list of all the states
     states = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
     if state in states:
@@ -28,7 +27,19 @@ def state_checker(state, win):
         state_checker(state, win)
         if state in states:
             user.undraw()
-            voting_graphics.choices(state)
+            choices(state, WIDTH, HEIGHT, win)
+            
+def choices(state, WIDTH, HEIGHT, win):
+    bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/choices_page.png")
+    bgImage.draw(win)
+    input_box = graphics.Entry(graphics.Point(1118.8, 340), 20)
+    input_box.setText("") 
+    input_box.draw(win)
+    win.getMouse()
+    answer1 = input_box.getText()
+    input_box.undraw()
+    bgImage.undraw()
+    get_state(state, answer1, WIDTH, HEIGHT, win)
         
 def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
     answer = answer1.upper()
@@ -38,7 +49,7 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/governor.png")
             bgImage.draw(win)
             #Call the text of governor's name from CSV dictionary
-            governor = graphics.Text(graphics.Point(1112.2, 511.9,), f"{governors_states_list.get(state)}")
+            governor = graphics.Text(graphics.Point(1112.2, 511.9), f"{governors_states_list.get(state)}")
             governor.setSize(32)
             governor.setTextColor("white")
             governor.setFace("helvetica")
@@ -92,14 +103,15 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/zip_code.png")
             bgImage.draw(win)
-            code = graphics.Text(graphics.Point(1111.4, 598.8), zip_code)
+            code = graphics.Text(graphics.Point(1111.4, 598.8), f"{zip_district_list.get(zip_code)}")
             code.setSize(32)
             code.setTextColor("white")
             code.setFace("helvetica")
             code.setStyle("bold")
             code.draw(win)
             
-            district = graphics.Text(graphics.Point(1111.4, 331.9), f"{zip_district_list.get(zip_code)}")
+            statedist = zip_district_list.get(zip_code)
+            district = graphics.Text(graphics.Point(1111.4, 331.9), f"{house_district_list.get(statedist)}")
             district.setSize(32)
             district.setTextColor("white")
             district.setFace("helvetica")
@@ -116,18 +128,17 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             win.getMouse()
             state1 = input_box.getText()
             state = state1.capitalize()
-            state_checker(state)
+            state_checker(state, win, WIDTH, HEIGHT)
             input_box.undraw()
-            choices(state)
+            choices(state, WIDTH, HEIGHT, win)
+            answer_new.undraw
+            
         
-        answer_new.undraw()
         answer_new = graphics.Entry(graphics.Point(1111.4,78.9), 20)
         answer_new.setText("") 
         answer_new.draw(win)
         win.getMouse()
         answer1 = answer_new.getText()
+        answer_new.undraw()
         answer = answer1.upper()
-   
-def get_district(zipcode):
-    print(f"You are located in {zip_district_list.get(zipcode)}")
     
