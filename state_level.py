@@ -1,6 +1,7 @@
 import dictionaries
 import graphics
 import webbrowser
+import voting_graphics
 
 # create dictionaries of all the following CSVs
 senators_states_list = dictionaries.senators_states("csv/senators_states.csv")
@@ -9,6 +10,25 @@ zip_district_list = dictionaries.zip_district("csv/zip_district.csv")
 state_abbr_list = dictionaries.state_abbr("csv/state_abbr.csv")
 governors_states_list = dictionaries.governor_state("csv/governor_state.csv")
 registration_links_list = dictionaries.registration_links("csv/registration_links.csv")
+
+def state_checker(state, win):
+    #list of all the states
+    states = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
+    if state in states:
+        return
+    while state not in states:
+        state_error = graphics.Image(graphics.Point(767, 300), "images/state_error.png")
+        state_error.draw(win)
+        user = graphics.Entry(graphics.Point(522, 460), 20)
+        user.setText("") 
+        user.draw(win)
+        win.getMouse()
+        state1 = user.getText()
+        state = state1.capitalize()
+        state_checker(state, win)
+        if state in states:
+            user.undraw()
+            voting_graphics.choices(state)
         
 def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
     answer = answer1.upper()
@@ -25,6 +45,7 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             governor.setStyle("bold")
             governor.draw(win)
             graphics.update(60)
+            
         elif answer == "B":
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/senators.png")
             bgImage.draw(win)
@@ -35,6 +56,7 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             senator.setStyle("bold")
             senator.draw(win)
             graphics.update(60)
+            
         elif answer == "C":
             #print website to find voter registration info
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/voter_registration.png")
@@ -46,25 +68,65 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             link.setFace("helvetica")
             link.setStyle("bold")
             link.draw(win)
-            while True:
-                click_point = win.getMouse()
-                button_x = abs(click_point.x - 809.7) < (605/2)
-                button_y = abs(click_point.y - 570) < (120.1/2)
-                clickStart = button_x and button_y
-        
-                if clickStart:
-                    webbrowser.open(f"{registration_links_list.get(state_link)}")
+#             while True:
+#                 click_point = win.getMouse()
+#                 button_x = abs(click_point.x - 1111.4) < (605/2)
+#                 button_y = abs(click_point.y - 289.2) < (510.8/2)
+#                 clickStart = button_x and button_y
+#         
+#                 if clickStart:
+#                     webbrowser.open(f"{registration_links_list.get(state_link)}")
             graphics.update(60)
+            
         elif answer == "D":
             #ask for user's zipcode
-            zipcode = input("What is your zip code? ")
-            get_district(zipcode)
+            bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/get_zip.png")
+            bgImage.draw(win)
+            zip1 = graphics.Entry(graphics.Point(1111.4,598.8), 20)
+            zip1.setText("") 
+            zip1.draw(win)
+            win.getMouse()
+            zip_code = zip1.getText()
+            bgImage.undraw()
+            zip1.undraw()
+            
+            bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/zip_code.png")
+            bgImage.draw(win)
+            code = graphics.Text(graphics.Point(1111.4, 598.8), zip_code)
+            code.setSize(32)
+            code.setTextColor("white")
+            code.setFace("helvetica")
+            code.setStyle("bold")
+            code.draw(win)
+            
+            district = graphics.Text(graphics.Point(1111.4, 331.9), f"{zip_district_list.get(zip_code)}")
+            district.setSize(32)
+            district.setTextColor("white")
+            district.setFace("helvetica")
+            district.setStyle("bold")
+            district.draw(win)
+            
+            
         elif answer == "E":
-            state1 = input("What state are you from? ")
-            #capitalize the state to fit the format of the list of all 50 states
+            bgImage = graphics.Image(graphics.Point(WIDTH/2, HEIGHT/2), "images/get_state.png")
+            bgImage.draw(win)
+            input_box = graphics.Entry(graphics.Point(522, 460), 20)
+            input_box.setText("") 
+            input_box.draw(win)
+            win.getMouse()
+            state1 = input_box.getText()
             state = state1.capitalize()
-            #check the state entered is a valid answer
             state_checker(state)
+            input_box.undraw()
+            choices(state)
+        
+        answer_new.undraw()
+        answer_new = graphics.Entry(graphics.Point(1111.4,78.9), 20)
+        answer_new.setText("") 
+        answer_new.draw(win)
+        win.getMouse()
+        answer1 = answer_new.getText()
+        answer = answer1.upper()
    
 def get_district(zipcode):
     print(f"You are located in {zip_district_list.get(zipcode)}")

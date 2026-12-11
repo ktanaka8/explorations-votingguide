@@ -4,25 +4,6 @@ import state_level
 WIDTH = 1440
 HEIGHT = 800
 win = graphics.GraphWin("Online Voter Guide",WIDTH, HEIGHT, autoflush=False)
-
-def state_checker(state):
-    #list of all the states
-    states = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
-    if state in states:
-        return
-    while state not in states:
-        state_error = graphics.Image(graphics.Point(767, 300), "images/state_error.png")
-        state_error.draw(win)
-        user = graphics.Entry(graphics.Point(522, 460), 20)
-        user.setText("") 
-        user.draw(win)
-        win.getMouse()
-        state1 = user.getText()
-        state = state1.capitalize()
-        state_checker(state)
-        if state in states:
-            user.undraw()
-            choices()
         
 def choices(state):
     bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/choices_page.png")
@@ -75,7 +56,7 @@ def main():
                     win.getMouse()
                     state1 = input_box.getText()
                     state = state1.capitalize()
-                    state_checker(state)
+                    state_level.state_checker(state, win)
                     input_box.undraw()
                     choices(state)
                         
