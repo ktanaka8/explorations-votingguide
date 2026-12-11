@@ -21,23 +21,31 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             governor.setSize(32)
             governor.setTextColor("white")
             governor.setFace("helvetica")
+            governor.setStyle("bold")
             governor.draw(win)
+            graphics.update(60)
         elif answer == "B":
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/senators.png")
             bgImage.draw(win)
             senator = graphics.Text(graphics.Point(1112.2, 460.9), f"{senators_states_list.get(state)}")
             senator.setSize(32)
+            senator.setTextColor("white")
             senator.setFace("helvetica")
+            senator.setStyle("bold")
             senator.draw(win)
+            graphics.update(60)
         elif answer == "C":
             #print website to find voter registration info
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/voter_registration.png")
             bgImage.draw(win)
             state_link = state.upper()
             link = graphics.Text(graphics.Point(1112.2, 510.8), f"{registration_links_list.get(state_link)}")
+            link.setTextColor("white")
             link.setSize(32)
             link.setFace("helvetica")
+            link.setStyle("bold")
             link.draw(win)
+            graphics.update(60)
         elif answer == "D":
             #ask for user's zipcode
             zipcode = input("What is your zip code? ")
