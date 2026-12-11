@@ -1,5 +1,6 @@
 import dictionaries
 import graphics
+import webbrowser
 
 # create dictionaries of all the following CSVs
 senators_states_list = dictionaries.senators_states("csv/senators_states.csv")
@@ -45,6 +46,14 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             link.setFace("helvetica")
             link.setStyle("bold")
             link.draw(win)
+            while True:
+                click_point = win.getMouse()
+                button_x = abs(click_point.x - 809.7) < (605/2)
+                button_y = abs(click_point.y - 570) < (120.1/2)
+                clickStart = button_x and button_y
+        
+                if clickStart:
+                    webbrowser.open(f"{registration_links_list.get(state_link)}")
             graphics.update(60)
         elif answer == "D":
             #ask for user's zipcode
