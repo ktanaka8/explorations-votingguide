@@ -19,9 +19,9 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             #Call the text of governor's name from CSV dictionary
             governor = graphics.Text(graphics.Point(1112.2, 511.9,), f"{governors_states_list.get(state)}")
             governor.setSize(32)
+            governor.setTextColor("white")
             governor.setFace("helvetica")
             governor.draw(win)
-            update(60)
         elif answer == "B":
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/senators.png")
             bgImage.draw(win)
@@ -29,7 +29,6 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             senator.setSize(32)
             senator.setFace("helvetica")
             senator.draw(win)
-            update(60)
         elif answer == "C":
             #print website to find voter registration info
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/voter_registration.png")
@@ -39,7 +38,6 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             link.setSize(32)
             link.setFace("helvetica")
             link.draw(win)
-            update(60)
         elif answer == "D":
             #ask for user's zipcode
             zipcode = input("What is your zip code? ")
