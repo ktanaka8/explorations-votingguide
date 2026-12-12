@@ -23,12 +23,14 @@ def state_checker(state, WIDTH, HEIGHT, win):
         user.setText("") 
         user.draw(win)
         win.getMouse()
-        state1 = user.getText()
-        state = state1.capitalize()
-        state_checker(state, win)
+        user.undraw()
+        state_new = user.getText()
+        state = state_new.capitalize()
+        state_checker(state, WIDTH, HEIGHT, win)
         if state in states:
             user.undraw()
             choices(state, WIDTH, HEIGHT, win)
+            
             
 def choices(state, WIDTH, HEIGHT, win):
     bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/choices_page.png")
@@ -37,21 +39,20 @@ def choices(state, WIDTH, HEIGHT, win):
     input_box.setText("") 
     input_box.draw(win)
     win.getMouse()
-    answer1 = input_box.getText()
+    answer = input_box.getText()
     input_box.undraw()
     bgImage.undraw()
-    get_state(state, answer1, WIDTH, HEIGHT, win)
+    get_state(state, answer, WIDTH, HEIGHT, win)
         
-def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
-    answer = answer1.upper()
+def get_state(state, answer, WIDTH, HEIGHT, win, autoflush = False):
+    answer = answer.upper()
     while answer != ("F"):
         if answer == "A":
             #Display the image that says "Your governor is..."
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/governor.png")
             bgImage.draw(win)
             #Call the text of governor's name from CSV dictionary
-            print(f"{governors_states_list.get(state)}")
-            governor = graphics.Text(graphics.Point(1112.2, 511.9), f"{governors_states_list[state]}")
+            governor = graphics.Text(graphics.Point(1112.2, 511.9), f"{governors_states_list.get(state)}")
             governor.setSize(32)
             governor.setTextColor("white")
             governor.setFace("helvetica")
@@ -82,14 +83,6 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             link.setFace("helvetica")
             link.setStyle("bold")
             link.draw(win)
-#             while True:
-#                 click_point = win.getMouse()
-#                 button_x = abs(click_point.x - 1111.4) < (605/2)
-#                 button_y = abs(click_point.y - 289.2) < (510.8/2)
-#                 clickStart = button_x and button_y
-#         
-#                 if clickStart:
-#                     webbrowser.open(f"{registration_links_list.get(state_link)}")
             graphics.update(60)
             
         elif answer == "D":
@@ -135,8 +128,6 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             input_box.undraw()
             choices(state, WIDTH, HEIGHT, win)
             answer_new.undraw
-            
-        
         answer_new = graphics.Entry(graphics.Point(1111.4,78.9), 20)
         answer_new.setText("") 
         answer_new.draw(win)
@@ -144,4 +135,21 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
         answer1 = answer_new.getText()
         answer_new.undraw()
         answer = answer1.upper()
+        
+        
+    if answer == "F":
+        bgImage = graphics.Image(graphics.Point(WIDTH/2, HEIGHT/2), "images/closing_page.png")
+        bgImage.draw(win)
+        Exitbutton = graphics.Image(graphics.Point(720, 133), "images/exit.png")
+        Exitbutton.draw(win)
+        while True:
+            click_point = win.getMouse()
+            button_x = abs(click_point.x - 720) < (350/2)
+            button_y = abs(click_point.y - 133) < (85/2)
+            clickStart = button_x and button_y
+            
+            if clickStart:
+                graphics.win.close()
+            
+        
     
