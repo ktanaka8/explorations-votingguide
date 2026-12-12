@@ -5,8 +5,8 @@ def senators_states(filename):
     senators_states = {}
     for item in list1:
         result = item.split(",")
-        state = result[1].strip()
-        senator = result[0].strip()
+        state = result[0]
+        senator = result[1].strip()
         senators_states[state] = senator
     return senators_states
 

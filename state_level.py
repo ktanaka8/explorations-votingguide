@@ -1,6 +1,7 @@
 import dictionaries
 import graphics
 import voting_graphics
+import codecs
 
 # create dictionaries of all the following CSVs
 senators_states_list = dictionaries.senators_states("csv/senators_states.csv")
@@ -49,7 +50,8 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/governor.png")
             bgImage.draw(win)
             #Call the text of governor's name from CSV dictionary
-            governor = graphics.Text(graphics.Point(1112.2, 511.9), f"{governors_states_list.get(state)}")
+            print(f"{governors_states_list.get(state)}")
+            governor = graphics.Text(graphics.Point(1112.2, 511.9), f"{governors_states_list[state]}")
             governor.setSize(32)
             governor.setTextColor("white")
             governor.setFace("helvetica")
@@ -60,7 +62,8 @@ def get_state(state, answer1, WIDTH, HEIGHT, win, autoflush = False):
         elif answer == "B":
             bgImage = graphics.Image(graphics.Point(WIDTH/2,HEIGHT/2), "images/senators.png")
             bgImage.draw(win)
-            senator = graphics.Text(graphics.Point(1112.2, 460.9), f"{senators_states_list.get(state)}")
+            display_str = codecs.decode(f"{senators_states_list.get(state)}", "unicode_escape")
+            senator = graphics.Text(graphics.Point(1112.2, 460.9), display_str)
             senator.setSize(32)
             senator.setTextColor("white")
             senator.setFace("helvetica")
