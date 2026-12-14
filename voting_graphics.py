@@ -44,9 +44,11 @@ def main():
                     win.getMouse()
                     state1 = input_box.getText()
                     state = state1.capitalize()
-                    state_level.state_checker(state, WIDTH, HEIGHT, win)
                     input_box.undraw()
+                    state_level.state_checker(state, WIDTH, HEIGHT, win)
                     state_level.choices(state, WIDTH, HEIGHT, win)
+def close_win():
+    graphics.win.close()
                         
 if __name__ == "__main__":
     main()

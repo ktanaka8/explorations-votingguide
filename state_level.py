@@ -124,8 +124,8 @@ def get_state(state, answer, WIDTH, HEIGHT, win, autoflush = False):
             win.getMouse()
             state1 = input_box.getText()
             state = state1.capitalize()
-            state_checker(state, win, WIDTH, HEIGHT)
             input_box.undraw()
+            state_checker(state, win, WIDTH, HEIGHT)
             choices(state, WIDTH, HEIGHT, win)
             answer_new.undraw
         answer_new = graphics.Entry(graphics.Point(1111.4,78.9), 20)
@@ -149,7 +149,4 @@ def get_state(state, answer, WIDTH, HEIGHT, win, autoflush = False):
             clickStart = button_x and button_y
             
             if clickStart:
-                graphics.win.close()
-            
-        
-    
+                voting_graphics.close_win()
