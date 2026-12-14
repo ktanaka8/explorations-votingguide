@@ -47,8 +47,8 @@ def main():
                     input_box.undraw()
                     state_level.state_checker(state, WIDTH, HEIGHT, win)
                     state_level.choices(state, WIDTH, HEIGHT, win)
-def close_win():
-    graphics.win.close()
+                    win.close()
+
                         
 if __name__ == "__main__":
     main()

@@ -149,4 +149,4 @@ def get_state(state, answer, WIDTH, HEIGHT, win, autoflush = False):
             clickStart = button_x and button_y
             
             if clickStart:
-                voting_graphics.close_win()
+                return
